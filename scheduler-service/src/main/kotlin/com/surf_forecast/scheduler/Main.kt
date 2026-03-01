@@ -2,10 +2,10 @@
  * Created by Thiago Zagui Giacomini on 28/02/2026.
  * See thiagozg on GitHub: https://github.com/thiagozg
  */
-package com.surfforecast.scheduler
+package com.surf_forecast.scheduler
 
-import com.surfforecast.domain.com.surfforecast.domain.ForecastSyncRequestEvent
-import com.surfforecast.infrastructure.kafka.com.surfforecast.infrastructure.kafka.EventSerializer
+import com.surf_forecast.domain.ForecastSyncRequestEvent
+import com.surf_forecast.infrastructure.kafka.EventSerializer
 import org.apache.kafka.clients.producer.KafkaProducer
 import org.apache.kafka.clients.producer.ProducerRecord
 import org.apache.kafka.clients.producer.ProducerConfig

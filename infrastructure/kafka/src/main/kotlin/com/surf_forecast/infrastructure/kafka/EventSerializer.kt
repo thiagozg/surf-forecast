@@ -1,9 +1,9 @@
-package com.surfforecast.infrastructure.kafka
+package com.surf_forecast.infrastructure.kafka
 
 import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
-import com.surfforecast.domain.ForecastSyncRequestEvent
+import com.surf_forecast.domain.ForecastSyncRequestEvent
 
 object EventSerializer {
     private val mapper = jacksonObjectMapper()

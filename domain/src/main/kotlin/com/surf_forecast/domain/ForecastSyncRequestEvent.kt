@@ -1,4 +1,4 @@
-package com.surfforecast.domain
+package com.surf_forecast.domain
 
 import java.time.Instant
 import java.util.UUID
