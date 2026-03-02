@@ -9,7 +9,7 @@ This project has the intention to simulate exercise Asynchronous architecture wi
 docker-compose up -d
 ```
 
-2. Create the topic in Kafka
+2. Create the command topic in Kafka
 ```bash
 docker exec -it kafka kafka-topics \
 --create \
@@ -46,5 +46,12 @@ docker exec -it kafka kafka-console-producer \
 {"beach":"joaquina","timestamp":"2026-03-01T23:00:00Z"}
 ```
 
-It's seen that the consumer receives the message sent by the producer.
-
+4. Create the topic responsible to collect and store in Kafka
+```bash
+docker exec -it kafka kafka-topics \
+--create \
+--topic forecast.sync.completed \
+--partitions 1 \
+--replication-factor 1 \
+--bootstrap-server localhost:9092
+```
