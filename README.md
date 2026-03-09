@@ -55,3 +55,34 @@ docker exec -it kafka kafka-topics \
 --replication-factor 1 \
 --bootstrap-server localhost:9092
 ```
+
+## PostgreSQL
+
+1. Connect to the PostgreSQL container using user and db
+```bash
+docker exec -it postgres psql -U postgres -d surf_forecast
+```
+
+2. Create the table to store the forecast data
+```sql
+CREATE TABLE forecast_periods (
+    beach_id TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'NOAA',
+
+    forecast_time TIMESTAMP WITH TIME ZONE NOT NULL,
+
+    -- versão da NOAA
+    source_updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+
+    wind_speed DOUBLE PRECISION,
+    wind_direction INTEGER,
+
+    wave_height DOUBLE PRECISION,
+    wave_period INTEGER,
+
+    air_temperature INTEGER,
+    forecast_text TEXT,
+
+    PRIMARY KEY (beach_id, source, forecast_time)
+);
+```

@@ -1,5 +1,6 @@
 package com.surf_forecast.provider
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /*
@@ -12,7 +13,9 @@ data class Metadata(
     val office: String,
     val gridX: Int,
     val gridY: Int,
-    val updated: String
+    // when this forecast was generated/updated by the source (e.g., NOAA)
+    @SerialName("updated")
+    val sourceUpdatedAt: String
 )
 
 @Serializable
@@ -39,4 +42,3 @@ data class ForecastData(
     val location: Location,
     val periods: List<Period>
 )
-
